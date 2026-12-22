@@ -456,6 +456,20 @@ def sitemap_problems(root, sm):
     return bad
 
 
+# SignPath Foundation's terms (#354 in the game repository): the term "Code signing policy" on the home page
+# and the download pages. Every footer links to the policy in the game's README.
+SIGNING_POLICY = ('<a href="https://github.com/FH1-ReImagined/ForzaHorizon1-ReImagined#code-signing-policy">'
+                  'Code signing policy</a>')
+
+
+def footer_problems(text):
+    """A page with a footer has the code signing policy link in it."""
+    found = re.search(r"<footer>.*?</footer>", text, re.S)
+    if found and SIGNING_POLICY not in found.group(0):
+        return ["the footer needs the Code signing policy link"]
+    return []
+
+
 def design_page_problems(root, rel):
     """What is wrong with a design's page (tools/build_designs.py): missing, a local link to nothing,
     markup or a script from player text, structured data that does not parse, no title, description,
@@ -487,6 +501,7 @@ def design_page_problems(root, rel):
     # the site from being published. The fields of data/designs.json are checked above.
     if '<header class="topbar">' not in text or "Official links:" not in text:
         bad.append(f"{rel}: needs the navbar and the footer")
+    bad += [f"{rel}: {p}" for p in footer_problems(text)]
     bad += share_problems(root, rel, text)
     return bad
 
@@ -639,6 +654,7 @@ def check_hub(root):
                 bad.append(f"mods/{page.name}: {ref}")
         if markup_from_text(text):
             bad.append(f"mods/{page.name}: markup from player text")
+        bad += [f"mods/{page.name}: {p}" for p in footer_problems(text)]
         bad += share_problems(root, f"mods/{page.name}", text)
     return bad
 
@@ -839,6 +855,9 @@ def main():
             bad.append(f"{page.name}: needs a title, description and canonical URL")
         if "Official links:" not in text:
             bad.append(f"{page.name}: the footer needs the Official links note")
+        if "<footer>" not in text:
+            bad.append(f"{page.name}: no footer")
+        bad += [f"{page.name}: {p}" for p in footer_problems(text)]
         bad += [f"{page.name}: {p}" for p in a11y_problems(text)]
         # A page kept out of search engines is not in the sitemap either.
         if 'content="noindex"' in text and f"https://forza.dyotson.dev/{page.name}" in sm:
