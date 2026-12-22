@@ -1142,6 +1142,8 @@ button.like:disabled { opacity: .6; cursor: progress; }
 .need .panel { margin: 0; }
 .need .notice { margin: 0; display: flex; align-items: center; }
 .need .panel p { margin: 0; color: var(--soft); }
+.signing-policy { margin-top: 18px; }
+.signing-policy p { margin: 0; }
 .mode-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 0; }
 .mode-cards div { padding: 20px 20px 22px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
 .mode-cards div:first-child { border-color: rgba(228, 150, 87, .45); background: linear-gradient(180deg, rgba(228, 150, 87, .1), transparent), var(--surface); }

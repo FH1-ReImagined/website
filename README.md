@@ -11,7 +11,7 @@ Plain HTML, CSS and JavaScript, no build step. The repository root is the site:
 | `index.html` | the landing page: the sunset first screen with Download and Join the Discord and a "Scroll to know more" hint, the facts, online again, three ways into the site, the latest Photo of the Month winner, the newest photos, and a last call to install |
 | `features.html` | single player, co-op, mods, HD textures, measured frame rates |
 | `online.html` | how to play online (Horizon World) and the newest player designs; not in the navbar, linked from the landing page, the FAQ and the footer |
-| `download.html` | installing with the launcher |
+| `download.html` | installing with the launcher, and the code signing policy |
 | `nav.js`, `script.js`, `style.css` | the navbar (Features, Online, Community; then Discord, Sign in or Account, and Download, which a visitor who signed in on this browser does not see), the landing page's sunset as it scrolls away, and the look |
 | `fonts/` | Bitter for headlines and Saira Semi Condensed for labels and buttons (SIL Open Font License, `fonts/OFL-*.txt`); the text is in the system font. The headline font is one CSS variable, `--font-headline`: `style.css` says how to put another in its place |
 | `leaderboards.html`, `leaderboards.js` | the public server's leaderboards on a map of Colorado |
